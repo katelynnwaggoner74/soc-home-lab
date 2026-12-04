@@ -182,16 +182,55 @@ This phase helped me develop a foundation for troubleshooting, system administra
 
 ## 11. Supporting Evidence
 
-Screenshots will be collected and added to demonstrate:
+The following screenshots document the configuration, verification, and initial security assessment of the SOC home lab during Phase 1.
 
-- Ubuntu Server deployment
-- System resource verification
-- SSH socket status
-- SSH host fingerprint verification
-- Successful remote SSH connection
-- Initial firewall status
+### 11.1 Ubuntu Server Information
 
-Sensitive information will be removed before screenshots are published.
+Verified the server hostname, operating system, kernel version, ARM64 architecture, and QEMU virtualization environment using the `hostnamectl` command.
+
+![Ubuntu Server Information](../screenshots/01-server-information.png)
+
+### 11.2 System Resource Verification
+
+Verified the allocated virtual CPUs, available memory, swap space, and root filesystem storage using the `nproc`, `free -h`, and `df -h /` commands.
+
+![System Resources](../screenshots/02-system-resources.png)
+
+### 11.3 Network Configuration and Connectivity
+
+Verified the network interface status, default routing configuration, DNS resolution, and external network connectivity. The connectivity test completed successfully with 0% packet loss.
+
+![Network Configuration](../screenshots/03-network-configuration.png)
+
+### 11.4 SSH Socket Status
+
+Verified that the OpenSSH server socket was enabled and active, listening on TCP port 22 and configured to activate the SSH service when needed.
+
+![SSH Socket Status](../screenshots/04-ssh-socket-status.png)
+
+### 11.5 SSH Host Fingerprint
+
+Retrieved the server's ED25519 SSH host key fingerprint to support server identity verification and establish trusted remote access.
+
+![SSH Host Fingerprint](../screenshots/05-ssh-host-fingerprint.png)
+
+### 11.6 Successful Remote SSH Connection
+
+Confirmed successful remote administration from the MacBook Air to the Ubuntu SOC server. The `whoami`, `hostname`, and `who am i` commands were used to verify the authenticated user, server identity, and remote session.
+
+![Successful SSH Connection](../screenshots/06-ssh-connection.png)
+
+### 11.7 Initial Firewall Baseline
+
+Verified the initial status of the Uncomplicated Firewall (UFW). The firewall was inactive at the time of assessment, establishing a baseline for Phase 2 system hardening.
+
+![Initial Firewall Baseline](../screenshots/07-firewall-baseline.png)
+
+### Security and Privacy Considerations
+
+Screenshots are intended to demonstrate technical skills and provide evidence of completed lab activities. Sensitive information should be redacted before public disclosure.
+
+All activities were conducted within a personally controlled lab environment for educational and professional development purposes.
 
 ## 12. Next Steps
 
