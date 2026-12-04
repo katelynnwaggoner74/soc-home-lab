@@ -79,6 +79,8 @@ flowchart TD
 ## 📋 Project Roadmap
 
 ### Phase 1: Lab Infrastructure
+**Status: Completed — December 3, 2026**
+
 - [x] Deploy Ubuntu Server
 - [x] Configure server hostname
 - [x] Verify CPU, memory, and storage
@@ -87,8 +89,15 @@ flowchart TD
 - [x] Establish SSH remote access
 - [x] Verify SSH host fingerprint
 - [x] Create GitHub repository
+- [x] Document initial firewall baseline
+- [x] Collect and verify supporting screenshots
+- [x] Complete Phase 1 technical documentation
+
+📄 [View Phase 1 Documentation](documentation/01-lab-infrastructure.md)
 
 ### Phase 2: System Hardening
+**Status: In Progress**
+
 - [x] Verify firewall status
 - [ ] Configure and enable UFW firewall
 - [ ] Configure SSH key authentication
