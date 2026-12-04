@@ -1,2 +1,134 @@
-# soc-home-lab
-A hands-on Security Operations Center (SOC) home lab focused on Linux administration, system hardening, network security, SIEM, threat detection, and incident response.
+# 🛡️ Security Operations Center (SOC) Home Lab
+![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
+![OS](https://img.shields.io/badge/Ubuntu-24.04%20LTS-E95420)
+![Focus](https://img.shields.io/badge/Focus-Cybersecurity-blue)
+
+## 📖 Project Overview
+
+This project documents my journey in building a hands-on Security Operations Center (SOC) home lab to strengthen my practical cybersecurity skills.
+
+The lab is designed to simulate a security monitoring environment where I can practice Linux administration, system hardening, network security, log analysis, threat detection, and incident response.
+
+## 🎯 Project Objectives
+
+- Build and configure a virtualized cybersecurity lab.
+- Develop practical Linux administration skills.
+- Implement system and network security controls.
+- Configure secure remote access.
+- Deploy a Security Information and Event Management (SIEM) solution.
+- Monitor and analyze security events.
+- Practice threat detection and incident response.
+- Document technical procedures and troubleshooting.
+
+## 💻 Lab Environment
+
+| Component | Configuration |
+|---|---|
+| Host System | Apple MacBook Air |
+| Virtualization | QEMU |
+| Operating System | Ubuntu Server 24.04.5 LTS |
+| Hostname | soc-server |
+| Architecture | ARM64 |
+| CPU | 4 Virtual CPUs |
+| RAM | 8 GB |
+| Storage | 75 GB Root Filesystem |
+| Swap | 4 GB |
+| Remote Access | OpenSSH |
+
+## 🏗️ Current Lab Architecture
+
+```mermaid
+flowchart TD
+    A[MacBook Air - Host System]
+    B[QEMU Virtualization]
+    C[Ubuntu SOC Server]
+    D[SSH Remote Administration]
+    E[Future SIEM and Security Monitoring]
+
+    A --> B
+    B --> C
+    A -->|SSH| D
+    D --> C
+    C -.-> E
+```
+
+## 🛠️ Technical Skills
+
+### Skills Demonstrated
+
+- Virtual machine deployment
+- Linux server installation and configuration
+- System resource verification
+- Package management and system updates
+- SSH remote administration
+- SSH host fingerprint verification
+- Network connectivity troubleshooting
+- Firewall status verification
+
+### Skills in Development
+
+- Linux system hardening
+- Firewall configuration
+- Security monitoring
+- SIEM deployment
+- Log analysis
+- Threat detection
+- Incident response
+- Security automation
+
+## 📋 Project Roadmap
+
+### Phase 1: Lab Infrastructure
+- [x] Deploy Ubuntu Server
+- [x] Configure server hostname
+- [x] Verify CPU, memory, and storage
+- [x] Update operating system packages
+- [x] Verify network connectivity
+- [x] Establish SSH remote access
+- [x] Verify SSH host fingerprint
+- [x] Create GitHub repository
+
+### Phase 2: System Hardening
+- [x] Verify firewall status
+- [ ] Configure and enable UFW firewall
+- [ ] Configure SSH key authentication
+- [ ] Harden SSH configuration
+- [ ] Configure security logging
+- [ ] Establish a secure system baseline
+
+### Phase 3: Security Monitoring
+- [ ] Deploy a compatible SIEM solution
+- [ ] Configure log collection
+- [ ] Configure security dashboards
+- [ ] Establish alerting rules
+
+### Phase 4: Threat Detection and Incident Response
+- [ ] Generate controlled security events
+- [ ] Investigate security alerts
+- [ ] Analyze authentication logs
+- [ ] Document incident response procedures
+- [ ] Create incident investigation reports
+
+## 📂 Project Documentation
+
+Technical documentation, configuration procedures, screenshots, troubleshooting notes, and security investigations will be added as the lab develops.
+
+## 🔐 Ethical Use
+
+All security testing and simulations conducted within this project are intended for educational purposes and will be performed in authorized, controlled lab environments.
+
+## 👩‍💻 About Me
+
+I hold a bachelor's degree in Cybersecurity and am developing my hands-on technical experience through practical projects.
+
+This home lab is part of my professional development journey toward a career in cybersecurity, with an emphasis on security operations, defensive security, and continuous learning.
+
+## 📅 Project Timeline
+
+- **Started:** December 3, 2026
+- **Status:** In Progress
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
