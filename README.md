@@ -105,26 +105,68 @@ flowchart TD
 
 ## 🛠️ Technical Skills
 
-### Skills Demonstrated
+### 🔗 Skills Demonstrated
 
-- Virtual machine deployment
-- Linux server installation and configuration
+#### Infrastructure and Linux Administration
+- Virtual machine deployment and configuration
+- Linux server installation and administration
 - System resource verification
+- Network connectivity troubleshooting
 - Package management and system updates
+- Virtual machine backup and integrity verification
+- Post-upgrade system health validation
+
+#### System Hardening and Access Control
+- Linux system hardening
+- UFW firewall configuration and management
+- Host-based network access control
 - SSH remote administration
 - SSH host fingerprint verification
-- Network connectivity troubleshooting
-- Firewall status verification
+- SSH key-based authentication
+- SSH security configuration hardening
+- Password authentication restriction and validation
+- Administrative access review
+- Network port and running service assessment
+- System security baseline assessment
 
-### Skills in Development
+#### Patch and Vulnerability Management
+- Pending package update assessment
+- Package upgrade simulation
+- Pre-upgrade resource validation
+- Operating system and kernel updates
+- Automated security update configuration
+- Unattended-upgrades verification and testing
+- Post-upgrade security control validation
 
-- Linux system hardening
-- Firewall configuration
-- Security monitoring
-- SIEM deployment
-- Log analysis
-- Threat detection
-- Incident response
+#### Security Logging and Monitoring
+- Systemd-journald configuration and administration
+- Persistent security log storage
+- Journal file consistency verification
+- Firewall event monitoring and analysis
+- SSH authentication log analysis
+- Privileged command activity monitoring
+- Controlled security event generation
+- Security event retrieval and validation
+
+#### Security Documentation and Verification
+- Technical procedure documentation
+- Security control testing and verification
+- Security evidence collection
+- Sensitive information redaction
+- GitHub repository management
+- Infrastructure architecture documentation
+
+### 📈 Skills in Development
+
+- SIEM deployment and administration
+- Centralized security log collection
+- Security dashboard configuration
+- Security alert configuration
+- Security event correlation
+- Threat detection and analysis
+- Security alert triage
+- Incident investigation and response
+- Incident investigation reporting
 - Security automation
 
 ## 📋 Project Roadmap
