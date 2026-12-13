@@ -321,8 +321,23 @@ This home lab is part of my professional development journey toward a career in 
 
 ## 📅 Project Timeline
 
-- **Started:** December 3, 2026
-- **Status:** In Progress
+- **Project Started:** December 3, 2026
+- **Last Updated:** December 12, 2026
+- **Overall Status:** In Progress
+- **Current Milestone:** Phase 2 Completed
+- **Next Phase:** Security Monitoring
+
+### 🏁 Project Milestones
+
+| Milestone | Completion Date | Status |
+| --- | --- | --- |
+| Project Initiation | December 3, 2026 | ✅ Completed |
+| Phase 1: Lab Infrastructure | December 3, 2026 | ✅ Completed |
+| Phase 2: System Hardening | December 12, 2026 | ✅ Completed |
+| Phase 3: Security Monitoring | TBD | ⏳ Upcoming |
+| Phase 4: Threat Detection and Incident Response | TBD | 📋 Planned |
+
+This project is continuously evolving as I expand my practical cybersecurity skills, implement additional security capabilities, and develop hands-on experience in security operations, threat detection, and incident response.
 
 ## 📄 License
 
