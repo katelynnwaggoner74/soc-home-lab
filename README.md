@@ -9,6 +9,23 @@ This project documents my journey in building a hands-on Security Operations Cen
 
 The lab is designed to simulate a security monitoring environment where I can practice Linux administration, system hardening, network security, log analysis, threat detection, and incident response.
 
+The initial lab infrastructure and system hardening phases have been completed, establishing a secure foundation for centralized security monitoring and future threat detection activities.
+
+Implemented security controls and capabilities include:
+
+- Host-based firewall configuration and network access control
+- SSH key-based authentication and secure remote administration
+- SSH configuration hardening and password authentication restrictions
+- Persistent system and security logging
+- Firewall event monitoring and controlled security testing
+- System security baseline assessment
+- Patch management and backup integrity verification
+- Automated security updates
+- SSH authentication and privileged activity log analysis
+- Security control verification and technical documentation
+
+The next phase of this project will focus on deploying a compatible Security Information and Event Management (SIEM) solution, centralizing security logs, configuring dashboards, and establishing security alerting capabilities.
+
 ## 🎯 Project Objectives
 
 - Build and configure a virtualized cybersecurity lab.
@@ -41,16 +58,50 @@ The lab is designed to simulate a security monitoring environment where I can pr
 flowchart TD
     A[MacBook Air - Host System]
     B[QEMU Virtualization]
-    C[Ubuntu SOC Server]
-    D[SSH Remote Administration]
-    E[Future SIEM and Security Monitoring]
+    C[SSH Key-Based Remote Administration]
+    D[Ubuntu SOC Server]
 
     A --> B
-    B --> C
-    A -->|SSH| D
-    D --> C
-    C -.-> E
+    A -->|Secure SSH| C
+    B --> D
+    C --> D
+
+    subgraph Security_Controls[Implemented Security Controls]
+        E[UFW Firewall]
+        F[SSH Hardening]
+        G[Persistent System Logging]
+        H[Automated Security Updates]
+        I[System Security Baseline]
+    end
+
+    D --> E
+    D --> F
+    D --> G
+    D --> H
+    D --> I
+
+    E --> J[Local Security Log Analysis]
+    F --> J
+    G --> J
+
+    J -.-> K[Future SIEM Deployment]
+    K -.-> L[Security Dashboards and Alerting]
+    L -.-> M[Threat Detection and Incident Response]
+
+    classDef completed fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef planned fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class A,B,C,D,E,F,G,H,I,J completed
+    class K,L,M planned
 ```
+
+**Architecture Legend:**
+
+- Green: Implemented and operational components
+- Yellow: Planned capabilities for future phases
+- Solid arrows: Existing connections and relationships
+- Dashed arrows: Planned integrations
+
 
 ## 🛠️ Technical Skills
 
