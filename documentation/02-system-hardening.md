@@ -572,29 +572,106 @@ This phase strengthened my understanding of defensive cybersecurity, system admi
 
 The supporting screenshots document the configuration, verification, troubleshooting, and security testing performed throughout Phase 2.
 
-Evidence includes:
+The following evidence is organized by security control and technical activity. Each link provides access to a supporting screenshot captured during Phase 2.
 
-- Pre-upgrade virtual machine backup
-- Backup file comparison and verification
-- System package and kernel updates
-- Updated kernel verification
-- Package update verification
-- Post-upgrade system health verification
-- Active firewall configuration
-- Successful SSH key-based authentication
-- Effective SSH security configuration
-- Rejected password authentication attempt
-- Unattended-upgrades package verification
-- Automatic update configuration
-- Effective automatic update settings
-- Scheduled update timers
-- Unattended upgrade dry-run test
-- System journal service status
-- Persistent journal boot records
-- Journal consistency verification
-- SSH authentication log analysis
-- Privileged administrative activity analysis
-- Controlled security monitoring test
+### Firewall Configuration and Network Access Control
+
+| Evidence | Screenshot |
+|---|---|
+| Host firewall configuration | [08 - Firewall Configuration](../screenshots/08-firewall-configuration.png) |
+| Firewall and SSH connectivity verification | [09 - Firewall SSH Verification](../screenshots/09-firewall-ssh-verification.png) |
+
+### SSH Authentication and Hardening
+
+| Evidence | Screenshot |
+|---|---|
+| Successful SSH key-based authentication | [10 - SSH Key Authentication](../screenshots/10-ssh-key-authentication.png) |
+| Initial SSH security baseline | [11a - SSH Security Baseline](../screenshots/11a-ssh-security-baseline.png) |
+| SSH hardening verification | [11b - SSH Hardening Verification](../screenshots/11b-ssh-hardening-verification.png) |
+
+### Persistent Logging Configuration
+
+| Evidence | Screenshot |
+|---|---|
+| Initial journal service status | [12 - Journald Service Status](../screenshots/12-journald-service-status.png) |
+| Persistent logging configuration | [13 - Journald Logging Configuration](../screenshots/13-journald-logging-configuration.png) |
+| Journal service status after configuration | [14 - Journald Post-Configuration Status](../screenshots/14-journald-post-configuration-status.png) |
+| Journal configuration verification | [15 - Journal Configuration Verified](../screenshots/15-journal-configuration-verified.png) |
+| Security logging validation | [16 - Security Logging Validation](../screenshots/16-security-logging-validation.png) |
+| Persistent logging verification | [17 - Persistent Logging Verified](../screenshots/17-persistent-logging-verified.png) |
+
+### Firewall Logging and Controlled Testing
+
+| Evidence | Screenshot |
+|---|---|
+| Firewall logging status | [18 - Firewall Logging Status](../screenshots/18-firewall-logging-status.png) |
+| Controlled blocked connection test | [19 - Blocked Connection Test](../screenshots/19-blocked-connection-test.png) |
+| Recorded firewall block event | [20 - Firewall Block Event Verified](../screenshots/20-firewall-block-event-verified.png) |
+
+### System Security Baseline
+
+| Evidence | Screenshot |
+|---|---|
+| Listening network ports | [21 - Listening Ports Baseline](../screenshots/21-listening-ports-baseline.png) |
+| Running system services | [22 - Running Services Baseline](../screenshots/22-running-services-baseline.png) |
+| Administrative access review | [23 - Administrative Access Baseline](../screenshots/23-administrative-access-baseline.png) |
+| Pending package updates | [24 - Pending Package Updates Baseline](../screenshots/24-pending-package-updates-baseline.png) |
+
+### Patch Management and Backup Verification
+
+| Evidence | Screenshot |
+|---|---|
+| Package upgrade simulation | [25 - Package Upgrade Simulation](../screenshots/25-package-upgrade-simulation.png) |
+| Available disk space verification | [26 - Pre-Upgrade Disk Space Validation](../screenshots/26-pre-upgrade-disk-space-validation.png) |
+| Backup file comparison and verification | [27 - Backup Integrity Verification](../screenshots/27-backup-integrity-verification.png) |
+| Completed system upgrade | [28 - System Upgrade Completed](../screenshots/28-system-upgrade-completed.png) |
+| Updated kernel verification | [29 - Post-Upgrade Kernel Verification](../screenshots/29-post-upgrade-kernel-verification.png) |
+| Package update verification | [30 - Post-Upgrade Package Verification](../screenshots/30-post-upgrade-package-verification.png) |
+| System service health verification | [31 - Post-Upgrade Service Health](../screenshots/31-post-upgrade-service-health.png) |
+
+### Post-Upgrade Security Validation
+
+| Evidence | Screenshot |
+|---|---|
+| Firewall configuration verification | [32 - Post-Upgrade Firewall Verification](../screenshots/32-post-upgrade-firewall-verification.png) |
+| Successful SSH key authentication | [33 - Post-Upgrade SSH Key Authentication](../screenshots/33-post-upgrade-ssh-key-authentication.png) |
+| Effective SSH security configuration | [34 - Post-Upgrade SSH Security Configuration](../screenshots/34-post-upgrade-ssh-security-configuration.png) |
+| Rejected SSH password authentication | [35 - Post-Upgrade SSH Password Rejection](../screenshots/35-post-upgrade-ssh-password-rejection.png) |
+
+### Automatic Security Updates
+
+| Evidence | Screenshot |
+|---|---|
+| Unattended-upgrades package verification | [36 - Unattended Upgrades Package Verification](../screenshots/36-unattended-upgrades-package-verification.png) |
+| Automatic update configuration | [37 - Automatic Update Configuration](../screenshots/37-automatic-update-configuration.png) |
+| Security update repository verification | [38 - Security Update Repository Verification](../screenshots/38-security-update-repository-verification.png) |
+| Scheduled automatic update timers | [39 - Automatic Update Timers](../screenshots/39-automatic-update-timers.png) |
+| Unattended upgrade dry-run test | [40 - Unattended Upgrades Dry Run](../screenshots/40-unattended-upgrades-dry-run.png) |
+
+### System Journal Verification
+
+| Evidence | Screenshot |
+|---|---|
+| System journal service verification | [41 - System Journal Service Verification](../screenshots/41-system-journal-service-verification.png) |
+| Persistent journal storage verification | [42 - Persistent Log Storage Verification](../screenshots/42-persistent-log-storage-verification.png) |
+| Journal file consistency verification | [43 - Journal Log Integrity Verification](../screenshots/43-journal-log-integrity-verification.png) |
+
+### Security Log Analysis
+
+| Evidence | Screenshot |
+|---|---|
+| SSH authentication log analysis | [44 - SSH Authentication Log Monitoring](../screenshots/44-ssh-authentication-log-monitoring.png) |
+| Privileged administrative activity analysis | [45 - Privileged Command Log Monitoring](../screenshots/45-privileged-command-log-monitoring.png) |
+
+### Controlled Security Monitoring Test
+
+| Evidence | Screenshot |
+|---|---|
+| Controlled security event generation and retrieval | [46 - Test Event Generation Validation](../screenshots/46-test-event-generation-validation.png) |
+
+---
+
+[View All Supporting Screenshots](../screenshots)
 
 ### Security and Privacy Considerations
 
