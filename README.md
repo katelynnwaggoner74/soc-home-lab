@@ -11,6 +11,8 @@ The lab is designed to simulate a security monitoring environment where I can pr
 
 The initial lab infrastructure and system hardening phases have been completed, establishing a secure foundation for centralized security monitoring and future threat detection activities.
 
+An additional credential recovery and security maintenance milestone (Phase 2.1) has also been completed. Secure administrative access was restored through SSH key rotation, followed by package maintenance, a controlled restart, and verification of existing security controls.
+
 Implemented security controls and capabilities include:
 
 - Host-based firewall configuration and network access control
@@ -23,6 +25,9 @@ Implemented security controls and capabilities include:
 - Automated security updates
 - SSH authentication and privileged activity log analysis
 - Security control verification and technical documentation
+- SSH credential recovery, key rotation, and revocation
+- macOS Keychain integration and secure SSH alias configuration
+- Secure evidence transfer and post-restart security validation
 
 The next phase of this project will focus on deploying a compatible Security Information and Event Management (SIEM) solution, centralizing security logs, configuring dashboards, and establishing security alerting capabilities.
 
@@ -129,6 +134,16 @@ flowchart TD
 - Network port and running service assessment
 - System security baseline assessment
 
+#### SSH Credential Recovery and Management
+- Passphrase-protected ED25519 key generation
+- SHA-256 public key fingerprint verification
+- SSH credential recovery through local console access
+- SSH key rotation and removal of retired authorized keys
+- macOS Keychain and SSH agent integration
+- SSH connection alias configuration
+- Secure file transfer using SCP
+- Linux evidence file permission management
+
 #### Patch and Vulnerability Management
 - Pending package update assessment
 - Package upgrade simulation
@@ -225,6 +240,31 @@ flowchart TD
 
 📄 [View Phase 2 Documentation](documentation/02-system-hardening.md)
 
+### Phase 2.1: SSH Credential Recovery and Security Maintenance
+
+**Status: Completed — December 13, 2026**
+
+- [x] Recover administrative access through the local virtual machine console
+- [x] Generate a replacement passphrase-protected ED25519 key pair
+- [x] Transfer and verify the replacement public key fingerprint
+- [x] Back up existing authorized keys
+- [x] Verify replacement key authentication
+- [x] Remove the original key from active authorization
+- [x] Configure and verify macOS Keychain and SSH agent integration
+- [x] Configure and test the SSH connection alias
+- [x] Review and install available package updates
+- [x] Perform a controlled server restart
+- [x] Verify system health and SSH connectivity after restart
+- [x] Validate firewall and SSH authentication settings
+- [x] Collect, protect, and review verification evidence
+- [x] Transfer evidence securely using SCP
+- [x] Complete Phase 2.1 technical documentation
+- [x] Publish supporting evidence
+
+📄 [View Phase 2.1 Documentation](documentation/02.1-ssh-recovery-and-maintenance.md)
+
+📂 [View Phase 2.1 Supporting Evidence](evidence/phase-2.1/)
+
 ### Phase 3: Security Monitoring
 
 **Status: Upcoming**
@@ -274,6 +314,7 @@ This repository contains technical documentation, configuration procedures, secu
 | --- | --- | --- |
 | Phase 1 | [Lab Infrastructure](documentation/01-lab-infrastructure.md) | ✅ Completed |
 | Phase 2 | [System Hardening](documentation/02-system-hardening.md) | ✅ Completed |
+| Phase 2.1 | [SSH Credential Recovery and Security Maintenance](documentation/02.1-ssh-recovery-and-maintenance.md) | ✅ Completed |
 | Phase 3 | Security Monitoring | ⏳ Upcoming |
 | Phase 4 | Threat Detection and Incident Response | 📋 Planned |
 
@@ -294,6 +335,16 @@ Supporting evidence includes:
 - Persistent system and security logging
 - Authentication and administrative activity log analysis
 - Controlled security event generation and validation
+
+Phase 2.1 also includes reviewed text-based verification evidence collected after credential rotation, package maintenance, and a controlled server restart.
+
+| Evidence | Description |
+|---|---|
+| [System Health](evidence/phase-2.1/post-reboot-health.txt) | System uptime and failed service verification |
+| [Firewall Verification](evidence/phase-2.1/post-reboot-firewall.txt) | UFW status, logging, and traffic policies |
+| [SSH Security Verification](evidence/phase-2.1/post-reboot-ssh.txt) | Effective SSH authentication settings |
+
+[View All Phase 2.1 Supporting Evidence](evidence/phase-2.1/)
 
 ### 🔍 Documentation Standards
 
@@ -322,9 +373,9 @@ This home lab is part of my professional development journey toward a career in 
 ## 📅 Project Timeline
 
 - **Project Started:** December 3, 2026
-- **Last Updated:** December 12, 2026
+- **Last Updated:** December 13, 2026
 - **Overall Status:** In Progress
-- **Current Milestone:** Phase 2 Completed
+- **Current Milestone:** Phase 2.1 Completed
 - **Next Phase:** Security Monitoring
 
 ### 🏁 Project Milestones
@@ -334,6 +385,7 @@ This home lab is part of my professional development journey toward a career in 
 | Project Initiation | December 3, 2026 | ✅ Completed |
 | Phase 1: Lab Infrastructure | December 3, 2026 | ✅ Completed |
 | Phase 2: System Hardening | December 12, 2026 | ✅ Completed |
+| Phase 2.1: SSH Credential Recovery and Security Maintenance | December 13, 2026 | ✅ Completed |
 | Phase 3: Security Monitoring | TBD | ⏳ Upcoming |
 | Phase 4: Threat Detection and Incident Response | TBD | 📋 Planned |
 
