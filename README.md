@@ -189,27 +189,80 @@ flowchart TD
 📄 [View Phase 1 Documentation](documentation/01-lab-infrastructure.md)
 
 ### Phase 2: System Hardening
-**Status: In Progress**
 
-- [x] Verify firewall status
-- [ ] Configure and enable UFW firewall
-- [ ] Configure SSH key authentication
-- [ ] Harden SSH configuration
-- [ ] Configure security logging
-- [ ] Establish a secure system baseline
+**Status: Completed — December 12, 2026**
+
+- [x] Verify initial firewall status
+- [x] Configure and enable UFW firewall
+- [x] Verify firewall rules and SSH connectivity
+- [x] Configure SSH key-based authentication
+- [x] Harden SSH security configuration
+- [x] Restrict SSH password authentication
+- [x] Configure persistent system and security logging
+- [x] Enable and verify firewall logging
+- [x] Perform controlled firewall security testing
+- [x] Establish a system security baseline
+- [x] Review listening network ports
+- [x] Review running system services
+- [x] Review administrative access
+- [x] Assess pending package updates
+- [x] Perform package upgrade simulation
+- [x] Verify pre-upgrade disk space
+- [x] Create and verify virtual machine backup
+- [x] Perform operating system and kernel updates
+- [x] Verify post-upgrade system health
+- [x] Validate post-upgrade security controls
+- [x] Configure automated security updates
+- [x] Verify automatic update timers
+- [x] Perform unattended-upgrades dry-run testing
+- [x] Verify persistent journal storage
+- [x] Verify journal file consistency
+- [x] Analyze SSH authentication logs
+- [x] Analyze privileged administrative activity
+- [x] Generate and retrieve controlled security events
+- [x] Collect and redact supporting security evidence
+- [x] Complete Phase 2 technical documentation
+
+📄 [View Phase 2 Documentation](documentation/02-system-hardening.md)
 
 ### Phase 3: Security Monitoring
-- [ ] Deploy a compatible SIEM solution
-- [ ] Configure log collection
+
+**Status: Upcoming**
+
+- [ ] Assess SIEM compatibility with ARM64 architecture
+- [ ] Evaluate system resource requirements
+- [ ] Select a compatible SIEM solution
+- [ ] Create a pre-deployment virtual machine backup
+- [ ] Deploy and configure the SIEM solution
+- [ ] Verify SIEM service health
+- [ ] Configure centralized security log collection
+- [ ] Integrate SSH authentication logs
+- [ ] Integrate firewall security logs
+- [ ] Integrate system and administrative activity logs
+- [ ] Verify security event ingestion
 - [ ] Configure security dashboards
-- [ ] Establish alerting rules
+- [ ] Establish security alerting rules
+- [ ] Validate security monitoring functionality
+- [ ] Collect and redact supporting screenshots
+- [ ] Complete Phase 3 technical documentation
 
 ### Phase 4: Threat Detection and Incident Response
+
+**Status: Planned**
+
 - [ ] Generate controlled security events
+- [ ] Simulate unauthorized authentication attempts
+- [ ] Detect suspicious administrative activity
 - [ ] Investigate security alerts
-- [ ] Analyze authentication logs
+- [ ] Perform security alert triage
+- [ ] Analyze and correlate security events
+- [ ] Develop incident timelines
+- [ ] Classify security incidents
 - [ ] Document incident response procedures
 - [ ] Create incident investigation reports
+- [ ] Document findings and lessons learned
+- [ ] Collect and redact supporting evidence
+- [ ] Complete Phase 4 technical documentation
 
 ## 📂 Project Documentation
 
