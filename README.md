@@ -266,7 +266,48 @@ flowchart TD
 
 ## 📂 Project Documentation
 
-Technical documentation, configuration procedures, screenshots, troubleshooting notes, and security investigations will be added as the lab develops.
+This repository contains technical documentation, configuration procedures, security control verification, troubleshooting notes, and supporting evidence collected throughout the development of the SOC home lab.
+
+### 📄 Technical Documentation
+
+| Phase | Documentation | Status |
+| --- | --- | --- |
+| Phase 1 | [Lab Infrastructure](documentation/01-lab-infrastructure.md) | ✅ Completed |
+| Phase 2 | [System Hardening](documentation/02-system-hardening.md) | ✅ Completed |
+| Phase 3 | Security Monitoring | ⏳ Upcoming |
+| Phase 4 | Threat Detection and Incident Response | 📋 Planned |
+
+### 📸 Supporting Evidence
+
+Supporting screenshots are organized chronologically and referenced throughout the technical documentation to demonstrate configuration, implementation, testing, and verification.
+
+[View Supporting Screenshots](screenshots/)
+
+Supporting evidence includes:
+
+- Server configuration and system resource verification
+- Network configuration and connectivity testing
+- Firewall configuration and security control verification
+- SSH key-based authentication and security hardening
+- System security baseline assessments
+- Patch management and automated security updates
+- Persistent system and security logging
+- Authentication and administrative activity log analysis
+- Controlled security event generation and validation
+
+### 🔍 Documentation Standards
+
+Throughout this project, I document the following:
+
+- Technical objectives and implementation procedures
+- Commands and configuration changes
+- Expected and observed results
+- Security control testing and validation
+- Troubleshooting procedures and resolutions
+- Supporting screenshots and technical evidence
+- Security considerations and lessons learned
+
+Sensitive information is reviewed and redacted where appropriate before being published to this repository.
 
 ## 🔐 Ethical Use
 
