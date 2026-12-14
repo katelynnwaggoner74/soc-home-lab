@@ -1,0 +1,6 @@
+4
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       352Mi       9.3Gi       5.2Mi       221Mi       9.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   75G  7.2G   64G  11% /
