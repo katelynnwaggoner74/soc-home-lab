@@ -52,7 +52,7 @@ The next phase of this project will focus on deploying a compatible Security Inf
 | Hostname | soc-server |
 | Architecture | ARM64 |
 | CPU | 4 Virtual CPUs |
-| RAM | 8 GB |
+| RAM | 10 GB |
 | Storage | 75 GB Root Filesystem |
 | Swap | 4 GB |
 | Remote Access | OpenSSH |
@@ -266,6 +266,8 @@ flowchart TD
 📂 [View Phase 2.1 Supporting Evidence](evidence/phase-2.1/)
 
 ### Phase 3: Security Monitoring
+- [x] Phase 3.1 – SIEM Readiness Assessment and Resource Optimization
+- [ ] Phase 3.2 – SIEM Platform Selection and Deployment Preparation
 
 **Status: Upcoming**
 
@@ -315,7 +317,9 @@ This repository contains technical documentation, configuration procedures, secu
 | Phase 1 | [Lab Infrastructure](documentation/01-lab-infrastructure.md) | ✅ Completed |
 | Phase 2 | [System Hardening](documentation/02-system-hardening.md) | ✅ Completed |
 | Phase 2.1 | [SSH Credential Recovery and Security Maintenance](documentation/02.1-ssh-recovery-and-maintenance.md) | ✅ Completed |
-| Phase 3 | Security Monitoring | ⏳ Upcoming |
+| Phase 3 | Security Monitoring | 🔄 In Progress |
+| Phase 3.1 | [SIEM Readiness Assessment and Resource Optimization](documentation/03.1-siem-readiness-assessment.md) | ✅ Completed |
+| Phase 3.2 | SIEM Platform Selection and Deployment Preparation | ⏳ Upcoming |
 | Phase 4 | Threat Detection and Incident Response | 📋 Planned |
 
 ### 📸 Supporting Evidence
@@ -336,6 +340,8 @@ Supporting evidence includes:
 - Authentication and administrative activity log analysis
 - Controlled security event generation and validation
 
+#### Phase 2.1 – SSH Credential Recovery and Security Maintenance
+
 Phase 2.1 also includes reviewed text-based verification evidence collected after credential rotation, package maintenance, and a controlled server restart.
 
 | Evidence | Description |
@@ -346,6 +352,22 @@ Phase 2.1 also includes reviewed text-based verification evidence collected afte
 
 [View All Phase 2.1 Supporting Evidence](evidence/phase-2.1/)
 
+#### Phase 3.1 – SIEM Readiness and Resource Optimization
+
+Phase 3.1 includes baseline and post-upgrade verification evidence collected during the SIEM readiness assessment and virtual machine memory upgrade from 8 GiB to 10 GiB.
+
+| Evidence | Description |
+| --- | --- |
+| [Operating System Information](evidence/phase-3.1/os-information.txt) | Ubuntu version and operating system identification |
+| [System Architecture](evidence/phase-3.1/architecture.txt) | ARM64 architecture verification |
+| [Baseline System Resources](evidence/phase-3.1/system-resources.txt) | Pre-upgrade CPU, memory, swap, and storage utilization |
+| [Baseline System Health](evidence/phase-3.1/system-health.txt) | Pre-upgrade failed service verification |
+| [Post-Upgrade Resources](evidence/phase-3.1/post-upgrade-resources.txt) | Resource verification following memory upgrade |
+| [Post-Upgrade System Health](evidence/phase-3.1/post-upgrade-health.txt) | System uptime and failed service verification |
+| [Post-Upgrade Firewall](evidence/phase-3.1/post-upgrade-firewall.txt) | UFW status, logging, and traffic policies |
+| [Post-Upgrade SSH Security](evidence/phase-3.1/post-upgrade-ssh.txt) | SSH service status and effective authentication settings |
+
+[View All Phase 3.1 Supporting Evidence](evidence/phase-3.1/)
 ### 🔍 Documentation Standards
 
 Throughout this project, I document the following:
@@ -375,18 +397,19 @@ This home lab is part of my professional development journey toward a career in 
 - **Project Started:** December 3, 2026
 - **Last Updated:** December 13, 2026
 - **Overall Status:** In Progress
-- **Current Milestone:** Phase 2.1 Completed
-- **Next Phase:** Security Monitoring
-
+- **Current Milestone:** Phase 3.1 Completed
+- **Next Phase:** Phase 3.2 – SIEM Platform Selection and Deployment Preparation
+  
 ### 🏁 Project Milestones
 
 | Milestone | Completion Date | Status |
-| --- | --- | --- |
+|---|---|---|
 | Project Initiation | December 3, 2026 | ✅ Completed |
 | Phase 1: Lab Infrastructure | December 3, 2026 | ✅ Completed |
 | Phase 2: System Hardening | December 12, 2026 | ✅ Completed |
 | Phase 2.1: SSH Credential Recovery and Security Maintenance | December 13, 2026 | ✅ Completed |
-| Phase 3: Security Monitoring | TBD | ⏳ Upcoming |
+| Phase 3.1: SIEM Readiness Assessment and Resource Optimization | December 13, 2026 | ✅ Completed |
+| Phase 3.2: SIEM Platform Selection and Deployment Preparation | TBD | ⏳ Upcoming |
 | Phase 4: Threat Detection and Incident Response | TBD | 📋 Planned |
 
 This project is continuously evolving as I expand my practical cybersecurity skills, implement additional security capabilities, and develop hands-on experience in security operations, threat detection, and incident response.
