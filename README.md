@@ -13,6 +13,10 @@ The initial lab infrastructure and system hardening phases have been completed, 
 
 An additional credential recovery and security maintenance milestone (Phase 2.1) has also been completed. Secure administrative access was restored through SSH key rotation, followed by package maintenance, a controlled restart, and verification of existing security controls.
 
+The SIEM readiness assessment and resource optimization milestone (Phase 3.1) has also been completed. This phase included evaluating system architecture, establishing baseline resource utilization, and increasing the primary virtual machine's memory allocation from 8 GiB to 10 GiB to better support future security monitoring capabilities.
+
+Phase 3.2 focuses on SIEM platform selection and deployment preparation. A pre-SIEM virtual machine backup was created and validated to establish a recovery point before deployment. System health, resource availability, SSH authentication, and firewall configurations were verified as part of the preparation process. Supporting evidence and technical documentation were collected to maintain a documented and reproducible deployment process.
+
 Implemented security controls and capabilities include:
 
 - Host-based firewall configuration and network access control
@@ -24,11 +28,14 @@ Implemented security controls and capabilities include:
 - Patch management and backup integrity verification
 - Automated security updates
 - SSH authentication and privileged activity log analysis
-- Security control verification and technical documentation
 - SSH credential recovery, key rotation, and revocation
 - macOS Keychain integration and secure SSH alias configuration
-- Secure evidence transfer and post-restart security validation
-
+- System resource assessment and virtual machine memory optimization
+- Pre-deployment virtual machine backup creation and validation
+- SSH socket activation verification and service troubleshooting
+- System health assessment, security control verification, and technical documentation
+- Secure evidence collection and transfer using SSH and SCP, including post-restart security validation
+      
 The next phase of this project will focus on deploying a compatible Security Information and Event Management (SIEM) solution, centralizing security logs, configuring dashboards, and establishing security alerting capabilities.
 
 ## 🎯 Project Objectives
@@ -44,6 +51,42 @@ The next phase of this project will focus on deploying a compatible Security Inf
 
 ## 💻 Lab Environment
 
+### Primary SOC Server
+
+| Component | Configuration |
+|---|---|
+| Host System | Apple MacBook Air |
+| Virtualization | UTM / QEMU |
+| Virtual Machine | SOC-Server-Ubuntu |
+| Operating System | Ubuntu Server 24.04.5 LTS |
+| Hostname | soc-server |
+| Architecture | ARM64 |
+| CPU | 4 Virtual CPUs |
+| RAM | 10 GiB |
+| Storage | 75 GiB Root Filesystem |
+| Swap | 4 GiB |
+| Remote Access | OpenSSH |
+| Purpose | Primary SOC and security monitoring environment |
+
+### Pre-SIEM Backup Virtual Machine
+
+| Component | Configuration |
+|---|---|
+| Virtual Machine | SOC-Server-Ubuntu-Pre-SIEM-Backup |
+| Virtualization | UTM / QEMU |
+| Operating System | Ubuntu Server 24.04.5 LTS |
+| Architecture | ARM64 |
+| CPU | 4 Virtual CPUs |
+| RAM | 8 GiB |
+| Storage | 75 GiB Root Filesystem |
+| Swap | 4 GiB |
+| Status | Validated and powered off |
+| Purpose | Pre-deployment recovery point |
+
+The primary SOC server was upgraded from 8 GiB to 10 GiB of allocated memory during Phase 3.1. The pre-SIEM backup retains its original 8 GiB memory configuration and was successfully booted and validated during Phase 3.2.
+
+The backup virtual machine remains powered off during normal lab operations to conserve host resources and prevent potential network identity conflicts. Environment
+
 | Component | Configuration |
 |---|---|
 | Host System | Apple MacBook Air |
@@ -57,18 +100,21 @@ The next phase of this project will focus on deploying a compatible Security Inf
 | Swap | 4 GB |
 | Remote Access | OpenSSH |
 
+
 ## 🏗️ Current Lab Architecture
 
 ```mermaid
 flowchart TD
     A[MacBook Air - Host System]
-    B[QEMU Virtualization]
+    B[UTM / QEMU Virtualization]
     C[SSH Key-Based Remote Administration]
-    D[Ubuntu SOC Server]
+    D["Primary Ubuntu SOC Server<br/>ARM64 | 4 vCPU | 10 GiB RAM"]
+    N["Pre-SIEM Backup VM<br/>ARM64 | 4 vCPU | 8 GiB RAM<br/>Validated - Powered Off"]
 
     A --> B
     A -->|Secure SSH| C
     B --> D
+    B --> N
     C --> D
 
     subgraph Security_Controls[Implemented Security Controls]
@@ -95,17 +141,27 @@ flowchart TD
 
     classDef completed fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef planned fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef backup fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
 
     class A,B,C,D,E,F,G,H,I,J completed
     class K,L,M planned
+    class N backup
 ```
 
 **Architecture Legend:**
 
 - Green: Implemented and operational components
+- Blue: Validated backup and recovery environment
 - Yellow: Planned capabilities for future phases
 - Solid arrows: Existing connections and relationships
 - Dashed arrows: Planned integrations
+
+**Backup and Recovery Strategy:**
+
+The pre-SIEM backup virtual machine provides a validated recovery point before SIEM deployment. The backup retains the original 8 GiB memory allocation and is maintained in a powered-off state to preserve the recovery environment and prevent potential network or system identity conflicts with the primary SOC server.
+
+The primary SOC server operates with an increased memory allocation of 10 GiB to support future centralized security monitoring and SIEM deployment.
+
 
 
 ## 🛠️ Technical Skills
