@@ -1006,3 +1006,267 @@ Before SIEM installation: verify ARM64, RAM, free storage, time synchronization 
 ~ = home; . = current directory; .. = parent; | = pipe output into next command; > = overwrite; >> = append; sudo = elevated privilege; chmod 600 = owner read/write; 700 adds directory traversal. Practice: connect, identify host, check memory and firewall, locate a test event, then explain each result without looking. Review commands in small groups.
 ## GitHub workflow and upkeep
 Your prior commits were made through GitHub web UI: Add file, Upload files, Preview, Commit changes. CLI Git entries are optional reference, not evidence of prior CLI use. Suggested path: documentation/command-reference.md. Review public content, redact internal IPs if desired, never publish keys or credentials. After each phase add new commands, status, expected output and troubleshooting notes. Historical coverage is best effort, not a complete terminal history.
+
+
+---
+
+## Phase 3.2 – SIEM Platform Selection and Deployment Preparation
+
+### System Health and Resource Verification
+
+**Environment:** Ubuntu SOC Server
+
+| Command | Purpose |
+|---|---|
+| `hostname` | Displays the system hostname |
+| `uptime` | Displays system uptime and load averages |
+| `systemctl --failed` | Identifies failed systemd units |
+| `free -h` | Displays memory and swap utilization in human-readable format |
+| `nproc` | Displays the number of available processing units |
+| `df -h /` | Displays root filesystem capacity and utilization |
+
+### Firewall Verification
+
+**Environment:** Ubuntu SOC Server
+
+```bash
+sudo ufw status verbose
+```
+
+Displays the current firewall status, logging configuration, default traffic policies, and configured firewall rules.
+
+**Expected results:**
+
+- Firewall status: Active
+- Logging: Enabled
+- Default incoming policy: Deny
+- Default outgoing policy: Allow
+- SSH access: Allowed on TCP port 22
+
+### SSH Service and Socket Activation
+
+**Environment:** Ubuntu SOC Server
+
+| Command | Purpose |
+|---|---|
+| `systemctl is-active ssh` | Checks whether the SSH service is currently active |
+| `systemctl is-active ssh.socket` | Checks whether the SSH socket is active |
+| `systemctl is-enabled ssh.socket` | Checks whether the SSH socket is enabled at startup |
+| `sudo ss -lntp` | Displays listening TCP ports and associated processes |
+| `systemctl status ssh --no-pager` | Displays detailed SSH service information without opening a pager |
+
+To identify processes listening on SSH port 22:
+
+```bash
+sudo ss -lntp | grep ':22'
+```
+
+#### Troubleshooting: SSH Service Reports Inactive
+
+An inactive SSH service does not necessarily indicate a failure when socket-based activation is configured.
+
+Verify that:
+
+- The SSH socket is active.
+- The SSH socket is enabled.
+- Systemd is listening on TCP port 22.
+- A remote SSH connection can be established.
+
+After establishing a remote connection, verify the SSH service status again.
+
+```bash
+systemctl is-active ssh
+```
+
+**Expected result:**
+
+```text
+active
+```
+
+### Effective SSH Security Configuration
+
+**Environment:** Ubuntu SOC Server
+
+```bash
+sudo sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|kbdinteractiveauthentication) '
+```
+
+Displays selected effective SSH authentication settings.
+
+**Expected results:**
+
+```text
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+```
+
+#### Troubleshooting: Missing SSH Privilege Separation Directory
+
+The following message may appear when inspecting the SSH configuration before the SSH service has started:
+
+```text
+Missing privilege separation directory: /run/sshd
+```
+
+When socket-based activation is configured, verify the SSH socket and establish a remote SSH connection before repeating the configuration inspection.
+
+Avoid making unnecessary service configuration changes before identifying the cause of the issue.
+
+### Sudo Authentication
+
+**Environment:** Ubuntu SOC Server
+
+```bash
+sudo -v
+```
+
+Validates or refreshes cached sudo credentials within the current authentication context.
+
+This is useful before executing privileged commands that redirect output into evidence files.
+
+### Secure Evidence Directory Creation
+
+**Environment:** Ubuntu SOC Server
+
+```bash
+mkdir -p ~/soc-evidence/phase-3.2
+chmod 700 ~/soc-evidence/phase-3.2
+```
+
+**Environment:** Mac Terminal
+
+```bash
+mkdir -p ~/soc-phase-3.2-evidence
+chmod 700 ~/soc-phase-3.2-evidence
+```
+
+| Command | Purpose |
+|---|---|
+| `mkdir -p` | Creates a directory and any required parent directories |
+| `chmod 700` | Restricts directory access to its owner |
+| `chmod 600` | Restricts file read and write permissions to its owner |
+
+### Privileged Evidence Collection
+
+**Environment:** Ubuntu SOC Server
+
+```bash
+sudo -v
+```
+
+```bash
+sudo ufw status verbose > ~/soc-evidence/phase-3.2/backup-firewall.txt
+```
+
+```bash
+sudo sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|kbdinteractiveauthentication) ' > ~/soc-evidence/phase-3.2/backup-ssh-hardening.txt
+```
+
+```bash
+chmod 600 ~/soc-evidence/phase-3.2/*.txt
+```
+
+The `>` operator redirects standard output into a file, replacing its existing contents.
+
+#### Troubleshooting: Sudo Prompts Captured in Evidence Files
+
+During evidence collection, an initial remote command execution captured sudo authentication prompts instead of the intended verification results.
+
+The issue was resolved by:
+
+1. Establishing an interactive SSH session.
+2. Authenticating with `sudo -v`.
+3. Executing privileged commands directly on the Ubuntu server.
+4. Saving and inspecting the resulting evidence files.
+5. Transferring the verified files to the host using SCP.
+
+Always inspect evidence file contents before publishing them.
+
+### Secure File Transfer Using SCP
+
+**Environment:** Mac Terminal
+
+```bash
+scp soc-lab:~/soc-evidence/phase-3.2/backup-firewall.txt ~/soc-phase-3.2-evidence/
+```
+
+```bash
+scp soc-lab:~/soc-evidence/phase-3.2/backup-ssh-hardening.txt ~/soc-phase-3.2-evidence/
+```
+
+SCP securely transfers files between the Ubuntu SOC server and the host computer using SSH.
+
+The `soc-lab` value represents the configured SSH host alias.
+
+### Remote Evidence Collection
+
+**Environment:** Mac Terminal
+
+```bash
+ssh soc-lab 'uptime; systemctl --failed' > ~/soc-phase-3.2-evidence/primary-system-health.txt
+```
+
+```bash
+ssh soc-lab 'nproc; free -h; df -h /' > ~/soc-phase-3.2-evidence/primary-system-resources.txt
+```
+
+These commands execute non-privileged verification commands remotely and save their output directly to the host computer.
+
+### Evidence File Verification
+
+**Environment:** Mac Terminal
+
+```bash
+chmod 600 ~/soc-phase-3.2-evidence/*.txt
+```
+
+```bash
+ls -lh ~/soc-phase-3.2-evidence
+```
+
+```bash
+cat ~/soc-phase-3.2-evidence/primary-system-health.txt
+```
+
+| Command | Purpose |
+|---|---|
+| `ls -lh` | Displays file permissions, ownership, sizes, and modification dates |
+| `cat` | Displays file contents for verification |
+| `open` | Opens a file or directory using macOS |
+
+To open the evidence directory in Finder:
+
+```bash
+open ~/soc-phase-3.2-evidence
+```
+
+### Controlled System Shutdown
+
+**Environment:** Ubuntu SOC Server
+
+```bash
+sudo shutdown -h now
+```
+
+Performs a controlled operating system shutdown.
+
+The backup and primary virtual machines should not operate simultaneously when they share potentially conflicting network identities.
+
+### Key Takeaways
+
+- Verify service dependencies before interpreting an inactive service as a failure.
+- Understand the difference between socket activation and continuously running services.
+- Validate sudo authentication before collecting privileged evidence.
+- Inspect evidence contents rather than relying solely on successful file creation.
+- Restrict local evidence file permissions.
+- Maintain a validated recovery option before implementing major infrastructure changes.
+- Review all evidence for sensitive information before publishing it.
+
+### Related Documentation
+
+[Phase 3.2 – SIEM Platform Selection and Deployment Preparation](03.2-siem-platform-selection-and-deployment-preparation.md)
+
+[Phase 3.2 Supporting Evidence](../evidence/phase-3.2/)
