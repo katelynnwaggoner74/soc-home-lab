@@ -176,6 +176,12 @@ The primary SOC server operates with an increased memory allocation of 10 GiB to
 - Package management and system updates
 - Virtual machine backup and integrity verification
 - Post-upgrade system health validation
+- Virtual machine memory allocation and resource optimization
+- Pre-deployment system health and resource assessment
+- Systemd service and socket activation troubleshooting
+- SSH service lifecycle and listening port verification
+- Virtual machine recovery environment validation
+- Disaster recovery and rollback preparation
 
 #### System Hardening and Access Control
 - Linux system hardening
@@ -219,6 +225,15 @@ The primary SOC server operates with an increased memory allocation of 10 GiB to
 - Controlled security event generation
 - Security event retrieval and validation
 
+#### SIEM Readiness and Deployment Preparation
+- ARM64 architecture compatibility assessment
+- SIEM platform resource requirement evaluation
+- Baseline system resource utilization assessment
+- Pre-SIEM virtual machine backup creation and validation
+- Deployment risk mitigation and recovery planning
+- Pre-deployment firewall and SSH security control verification
+- Primary and backup environment configuration verification
+  
 #### Security Documentation and Verification
 - Technical procedure documentation
 - Security control testing and verification
@@ -226,7 +241,12 @@ The primary SOC server operates with an increased memory allocation of 10 GiB to
 - Sensitive information redaction
 - GitHub repository management
 - Infrastructure architecture documentation
-
+- Remote evidence collection using SSH
+- Secure evidence transfer and local file permission verification
+- Backup validation and recovery environment documentation
+- Technical command reference development and maintenance
+- Pre-deployment baseline documentation
+  
 ### 📈 Skills in Development
 
 - SIEM deployment and administration
@@ -322,15 +342,29 @@ The primary SOC server operates with an increased memory allocation of 10 GiB to
 📂 [View Phase 2.1 Supporting Evidence](evidence/phase-2.1/)
 
 ### Phase 3: Security Monitoring
+
+**Status: In Progress**
+
 - [x] Phase 3.1 – SIEM Readiness Assessment and Resource Optimization
 - [ ] Phase 3.2 – SIEM Platform Selection and Deployment Preparation
+- [ ] Phase 3.3 – SIEM Deployment and Initial Configuration
 
-**Status: Upcoming**
-
-- [ ] Assess SIEM compatibility with ARM64 architecture
-- [ ] Evaluate system resource requirements
+- [x] Assess SIEM compatibility with ARM64 architecture
+- [x] Evaluate system resource requirements
+- [x] Establish baseline system resource utilization
+- [x] Increase primary virtual machine memory allocation from 8 GiB to 10 GiB
 - [ ] Select a compatible SIEM solution
-- [ ] Create a pre-deployment virtual machine backup
+- [x] Create a pre-deployment virtual machine backup
+- [x] Validate the pre-SIEM backup environment
+- [x] Verify backup system health and resource availability
+- [x] Verify backup firewall and SSH security controls
+- [x] Troubleshoot and verify SSH socket activation
+- [x] Return the backup virtual machine to a powered-off state
+- [x] Verify primary SOC server health and resource availability
+- [x] Collect pre-deployment supporting evidence
+- [x] Create Phase 3.2 technical documentation
+- [x] Update the technical command reference
+- [ ] Finalize Phase 3.2 documentation and repository updates
 - [ ] Deploy and configure the SIEM solution
 - [ ] Verify SIEM service health
 - [ ] Configure centralized security log collection
@@ -343,6 +377,7 @@ The primary SOC server operates with an increased memory allocation of 10 GiB to
 - [ ] Validate security monitoring functionality
 - [ ] Collect and redact supporting screenshots
 - [ ] Complete Phase 3 technical documentation
+
 
 ### Phase 4: Threat Detection and Incident Response
 
@@ -375,7 +410,8 @@ This repository contains technical documentation, configuration procedures, secu
 | Phase 2.1 | [SSH Credential Recovery and Security Maintenance](documentation/02.1-ssh-recovery-and-maintenance.md) | ✅ Completed |
 | Phase 3 | Security Monitoring | 🔄 In Progress |
 | Phase 3.1 | [SIEM Readiness Assessment and Resource Optimization](documentation/03.1-siem-readiness-assessment.md) | ✅ Completed |
-| Phase 3.2 | SIEM Platform Selection and Deployment Preparation | ⏳ Upcoming |
+| Phase 3.2 | [SIEM Platform Selection and Deployment Preparation](documentation/03.2-siem-platform-selection-and-deployment-preparation.md) | 🔄 In Progress |
+| Phase 3.3 | SIEM Deployment and Initial Configuration | ⏳ Upcoming |
 | Phase 4 | Threat Detection and Incident Response | 📋 Planned |
 
 ### 📸 Supporting Evidence
@@ -424,6 +460,23 @@ Phase 3.1 includes baseline and post-upgrade verification evidence collected dur
 | [Post-Upgrade SSH Security](evidence/phase-3.1/post-upgrade-ssh.txt) | SSH service status and effective authentication settings |
 
 [View All Phase 3.1 Supporting Evidence](evidence/phase-3.1/)
+
+#### Phase 3.2 – SIEM Platform Selection and Deployment Preparation
+
+Phase 3.2 includes pre-deployment verification evidence collected during virtual machine backup validation, recovery environment testing, SSH troubleshooting, and primary SOC server readiness verification. This evidence documents the condition of both environments before SIEM deployment.
+
+| Evidence | Description |
+| --- | --- |
+| [Backup System Resources](evidence/phase-3.2/backup-system-resources.txt) | Backup virtual machine resource verification |
+| [Backup System Health](evidence/phase-3.2/backup-system-health.txt) | Backup environment system health verification |
+| [Backup Firewall](evidence/phase-3.2/backup-firewall.txt) | Backup environment firewall verification |
+| [Backup SSH Activation](evidence/phase-3.2/backup-ssh-activation.txt) | SSH service and socket activation verification |
+| [Backup SSH Hardening](evidence/phase-3.2/backup-ssh-hardening.txt) | Backup environment SSH security configuration verification |
+| [Primary System Resources](evidence/phase-3.2/primary-system-resources.txt) | Primary SOC server resource verification before SIEM deployment |
+| [Primary System Health](evidence/phase-3.2/primary-system-health.txt) | Primary SOC server health verification before SIEM deployment |
+
+[View All Phase 3.2 Supporting Evidence](evidence/phase-3.2/)
+
 ### 🔍 Documentation Standards
 
 Throughout this project, I document the following:
@@ -448,27 +501,33 @@ I hold a bachelor's degree in Cybersecurity and am developing my hands-on techni
 
 This home lab is part of my professional development journey toward a career in cybersecurity, with an emphasis on security operations, defensive security, and continuous learning.
 
+
 ## 📅 Project Timeline
 
 - **Project Started:** December 3, 2026
-- **Last Updated:** December 13, 2026
+- **Last Updated:** December 14, 2026
 - **Overall Status:** In Progress
-- **Current Milestone:** Phase 3.1 Completed
-- **Next Phase:** Phase 3.2 – SIEM Platform Selection and Deployment Preparation
-  
+- **Latest Completed Milestone:** Phase 3.1 – SIEM Readiness Assessment and Resource Optimization
+- **Current Phase:** Phase 3.2 – SIEM Platform Selection and Deployment Preparation
+- **Current Progress:** Pre-SIEM backup creation and validation, recovery environment testing, SSH troubleshooting, and primary SOC server readiness verification
+- **Next Phase:** Phase 3.3 – SIEM Deployment and Initial Configuration
+
 ### 🏁 Project Milestones
 
 | Milestone | Completion Date | Status |
-|---|---|---|
+| --- | --- | --- |
 | Project Initiation | December 3, 2026 | ✅ Completed |
 | Phase 1: Lab Infrastructure | December 3, 2026 | ✅ Completed |
 | Phase 2: System Hardening | December 12, 2026 | ✅ Completed |
 | Phase 2.1: SSH Credential Recovery and Security Maintenance | December 13, 2026 | ✅ Completed |
 | Phase 3.1: SIEM Readiness Assessment and Resource Optimization | December 13, 2026 | ✅ Completed |
-| Phase 3.2: SIEM Platform Selection and Deployment Preparation | TBD | ⏳ Upcoming |
+| Phase 3.2: SIEM Platform Selection and Deployment Preparation | TBD | 🔄 In Progress |
+| Phase 3.3: SIEM Deployment and Initial Configuration | TBD | ⏳ Upcoming |
 | Phase 4: Threat Detection and Incident Response | TBD | 📋 Planned |
 
 This project is continuously evolving as I expand my practical cybersecurity skills, implement additional security capabilities, and develop hands-on experience in security operations, threat detection, and incident response.
+
+
 
 ## 📄 License
 
