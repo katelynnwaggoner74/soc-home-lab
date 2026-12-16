@@ -1,0 +1,19 @@
+=== PRE-DEPLOYMENT SYSTEM HEALTH ===
+Tue Dec 15 02:53:37 AM UTC 2026
+
+=== HOSTNAME ===
+soc-server
+
+=== KERNEL VERSION ===
+6.8.0-155-generic
+
+=== SYSTEM UPTIME AND LOAD ===
+ 02:53:37 up  1:21,  1 user,  load average: 0.01, 0.01, 0.00
+
+=== SYSTEMD SYSTEM STATE ===
+running
+
+=== FAILED SYSTEM SERVICES ===
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.

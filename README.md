@@ -15,7 +15,11 @@ An additional credential recovery and security maintenance milestone (Phase 2.1)
 
 The SIEM readiness assessment and resource optimization milestone (Phase 3.1) has also been completed. This phase included evaluating system architecture, establishing baseline resource utilization, and increasing the primary virtual machine's memory allocation from 8 GiB to 10 GiB to better support future security monitoring capabilities.
 
-Phase 3.2 focuses on SIEM platform selection and deployment preparation. A pre-SIEM virtual machine backup was created and validated to establish a recovery point before deployment. System health, resource availability, SSH authentication, and firewall configurations were verified as part of the preparation process. Supporting evidence and technical documentation were collected to maintain a documented and reproducible deployment process.
+Phase 3.2 focuses on SIEM platform selection and deployment preparation. A pre-SIEM virtual machine backup was created and validated to establish a recovery point before deployment. System health, resource availability, SSH authentication, and firewall configurations were verified as part of the preparation process.
+
+A comprehensive pre-deployment system baseline was established through verification of network connectivity, firewall configuration and logging, system health, listening ports, resource availability, time synchronization, and installation utility availability. These activities provide a documented reference point for troubleshooting, evaluating system changes, and identifying unexpected behavior following SIEM deployment.
+
+Original technical evidence was privately preserved, while separate publication copies were reviewed and sanitized to protect sensitive information. SHA-256 checksum manifests were generated and independently verified for both evidence sets. All seven final publication evidence files successfully passed post-transfer integrity verification, supporting a controlled, reproducible, and security-conscious documentation process.
 
 Implemented security controls and capabilities include:
 
@@ -35,7 +39,17 @@ Implemented security controls and capabilities include:
 - SSH socket activation verification and service troubleshooting
 - System health assessment, security control verification, and technical documentation
 - Secure evidence collection and transfer using SSH and SCP, including post-restart security validation
-      
+- Comprehensive pre-deployment security baseline establishment
+- Network connectivity and listening port verification
+- System time and NTP synchronization validation
+- Installation dependency and utility verification
+- Sensitive information identification and controlled evidence redaction
+- Private preservation of original technical evidence
+- SHA-256 cryptographic checksum generation and verification
+- Post-transfer evidence integrity validation
+- Separation of private evidence and sanitized public documentation
+- Security deployment readiness assessment
+
 The next phase of this project will focus on deploying a compatible Security Information and Event Management (SIEM) solution, centralizing security logs, configuring dashboards, and establishing security alerting capabilities.
 
 ## 🎯 Project Objectives
@@ -233,6 +247,10 @@ The primary SOC server operates with an increased memory allocation of 10 GiB to
 - Deployment risk mitigation and recovery planning
 - Pre-deployment firewall and SSH security control verification
 - Primary and backup environment configuration verification
+- External network resource accessibility verification
+- System time and NTP synchronization validation
+- Installation dependency and utility version verification
+- Comprehensive pre-deployment security readiness assessment
   
 #### Security Documentation and Verification
 - Technical procedure documentation
@@ -246,6 +264,18 @@ The primary SOC server operates with an increased memory allocation of 10 GiB to
 - Backup validation and recovery environment documentation
 - Technical command reference development and maintenance
 - Pre-deployment baseline documentation
+- Captured command output accuracy and completeness validation
+- Controlled evidence publication using Git version control
+
+
+#### Evidence Preservation and Integrity Verification
+- Private preservation of original technical evidence
+- Separation of original evidence and sanitized publication copies
+- Controlled evidence sanitization without modifying original records
+- SHA-256 cryptographic checksum generation
+- Independent checksum manifest generation and verification
+- Post-transfer evidence integrity validation
+- Cryptographic hash comparison following controlled redaction
   
 ### 📈 Skills in Development
 
@@ -362,6 +392,24 @@ The primary SOC server operates with an increased memory allocation of 10 GiB to
 - [x] Return the backup virtual machine to a powered-off state
 - [x] Verify primary SOC server health and resource availability
 - [x] Collect pre-deployment supporting evidence
+- [x] Verify final pre-deployment network connectivity
+- [x] Verify firewall configuration and logging
+- [x] Verify system health and failed services
+- [x] Document listening ports and network services
+- [x] Verify CPU, memory, swap, and storage availability
+- [x] Verify system time and NTP synchronization
+- [x] Verify installation utility availability and versions
+- [x] Establish final pre-deployment system baseline
+- [x] Privately preserve original technical evidence
+- [x] Restrict local evidence file and directory permissions
+- [x] Review publication evidence for sensitive information
+- [x] Complete controlled evidence redaction
+- [x] Generate separate SHA-256 checksum manifests
+- [x] Verify original evidence integrity
+- [x] Verify sanitized publication evidence integrity
+- [x] Transfer publication evidence into the local Git repository
+- [x] Complete post-transfer SHA-256 integrity verification
+- [x] Update Phase 3.2 evidence README
 - [x] Create Phase 3.2 technical documentation
 - [x] Update the technical command reference
 - [ ] Finalize Phase 3.2 documentation and repository updates
@@ -465,6 +513,8 @@ Phase 3.1 includes baseline and post-upgrade verification evidence collected dur
 
 Phase 3.2 includes pre-deployment verification evidence collected during virtual machine backup validation, recovery environment testing, SSH troubleshooting, and primary SOC server readiness verification. This evidence documents the condition of both environments before SIEM deployment.
 
+Additional evidence was collected on December 14–15, 2026, to establish a comprehensive pre-deployment system baseline. Original evidence was privately preserved, while separate publication copies were sanitized to protect sensitive information. Separate SHA-256 checksum manifests were generated and verified for both evidence sets.
+
 | Evidence | Description |
 | --- | --- |
 | [Backup System Resources](evidence/phase-3.2/backup-system-resources.txt) | Backup virtual machine resource verification |
@@ -474,6 +524,20 @@ Phase 3.2 includes pre-deployment verification evidence collected during virtual
 | [Backup SSH Hardening](evidence/phase-3.2/backup-ssh-hardening.txt) | Backup environment SSH security configuration verification |
 | [Primary System Resources](evidence/phase-3.2/primary-system-resources.txt) | Primary SOC server resource verification before SIEM deployment |
 | [Primary System Health](evidence/phase-3.2/primary-system-health.txt) | Primary SOC server health verification before SIEM deployment |
+| [Pre-Deployment Connectivity](evidence/phase-3.2/pre-deployment-connectivity.txt) | Network connectivity and external resource accessibility verification |
+| [Pre-Deployment Firewall](evidence/phase-3.2/pre-deployment-firewall.txt) | Firewall configuration, logging, and traffic policy verification |
+| [Pre-Deployment System Health](evidence/phase-3.2/pre-deployment-health.txt) | System health and failed service verification |
+| [Pre-Deployment Listening Ports](evidence/phase-3.2/pre-deployment-ports.txt) | Listening ports and network service baseline |
+| [Pre-Deployment System Resources](evidence/phase-3.2/pre-deployment-resources.txt) | CPU, memory, swap, and storage availability |
+| [Pre-Deployment Time Synchronization](evidence/phase-3.2/pre-deployment-time-sync.txt) | UTC configuration and NTP synchronization verification |
+| [Pre-Deployment Installation Utilities](evidence/phase-3.2/pre-deployment-utilities.txt) | Installation utility availability and version verification |
+| [SHA-256 Checksum Manifest](evidence/phase-3.2/SHA256SUMS.txt) | Cryptographic integrity verification manifest for the seven final publication evidence files |
+
+All seven final publication evidence files successfully passed SHA-256 integrity verification following transfer into the local Git repository.
+
+Original evidence and its corresponding checksum manifest remain privately preserved outside the public repository. Only sanitized publication evidence and its corresponding checksum manifest are intended for public release.
+
+[View Phase 3.2 Evidence Preservation and Integrity Documentation](evidence/phase-3.2/README.md)
 
 [View All Phase 3.2 Supporting Evidence](evidence/phase-3.2/)
 
@@ -488,6 +552,13 @@ Throughout this project, I document the following:
 - Troubleshooting procedures and resolutions
 - Supporting screenshots and technical evidence
 - Security considerations and lessons learned
+- Pre-deployment system baselines and readiness assessments
+- Backup creation, recovery preparation, and validation procedures
+- Private preservation of original technical evidence
+- Sensitive information identification and controlled evidence redaction
+- Separation of original evidence and sanitized publication copies
+- SHA-256 checksum manifest generation and cryptographic integrity verification
+- Post-transfer evidence integrity validation
 
 Sensitive information is reviewed and redacted where appropriate before being published to this repository.
 
@@ -505,11 +576,11 @@ This home lab is part of my professional development journey toward a career in 
 ## 📅 Project Timeline
 
 - **Project Started:** December 3, 2026
-- **Last Updated:** December 14, 2026
+- **Last Updated:** December 15, 2026
 - **Overall Status:** In Progress
 - **Latest Completed Milestone:** Phase 3.1 – SIEM Readiness Assessment and Resource Optimization
 - **Current Phase:** Phase 3.2 – SIEM Platform Selection and Deployment Preparation
-- **Current Progress:** Pre-SIEM backup creation and validation, recovery environment testing, SSH troubleshooting, and primary SOC server readiness verification
+- **Current Progress:** Pre-SIEM backup creation and validation, recovery environment testing, SSH troubleshooting, comprehensive pre-deployment system baseline verification, private preservation of original technical evidence, controlled evidence sanitization, SHA-256 checksum manifest generation, and successful post-transfer evidence integrity validation
 - **Next Phase:** Phase 3.3 – SIEM Deployment and Initial Configuration
 
 ### 🏁 Project Milestones

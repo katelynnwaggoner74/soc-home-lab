@@ -1,0 +1,36 @@
+=== PRE-DEPLOYMENT SYSTEM RESOURCES ===
+Tue Dec 15 02:49:51 AM UTC 2026
+
+=== HOSTNAME ===
+soc-server
+
+=== SYSTEM ARCHITECTURE ===
+aarch64
+
+=== OPERATING SYSTEM ===
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+=== CPU ALLOCATION ===
+4
+
+=== MEMORY AND SWAP ===
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       350Mi       9.2Gi       5.2Mi       323Mi       9.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+=== DISK UTILIZATION ===
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   75G  7.2G   64G  11% /
+/dev/mapper/ubuntu--vg-ubuntu--lv   75G  7.2G   64G  11% /

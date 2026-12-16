@@ -50,3 +50,91 @@ The backup virtual machine remains powered off when not required to prevent pote
 ## Conclusion
 
 The pre-deployment backup was successfully boot-tested and validated, establishing a recovery option before SIEM installation. The primary SOC server was returned to operation and verified for system health and resource availability.
+
+
+---
+
+## Final Pre-Deployment Evidence
+
+Additional evidence was collected from the primary SOC server
+to establish a documented system baseline before SIEM deployment.
+
+| Evidence File | Description |
+|---|---|
+| [pre-deployment-connectivity.txt](pre-deployment-connectivity.txt) | Network connectivity and external resource accessibility verification |
+| [pre-deployment-firewall.txt](pre-deployment-firewall.txt) | Firewall status, logging, and traffic policy verification |
+| [pre-deployment-health.txt](pre-deployment-health.txt) | System health and failed service verification |
+| [pre-deployment-ports.txt](pre-deployment-ports.txt) | Listening ports and network service baseline |
+| [pre-deployment-resources.txt](pre-deployment-resources.txt) | CPU, memory, swap, and storage availability |
+| [pre-deployment-time-sync.txt](pre-deployment-time-sync.txt) | UTC configuration and NTP synchronization verification |
+| [pre-deployment-utilities.txt](pre-deployment-utilities.txt) | Required installation utility availability and version verification |
+| [SHA256SUMS.txt](SHA256SUMS.txt) | SHA-256 integrity manifest for the seven publication evidence files |
+
+## Evidence Sanitization
+
+Original evidence was preserved separately from the publication
+copies to maintain the integrity of the original system records.
+
+The publication copies were reviewed for sensitive information,
+including administrative usernames, private network addresses,
+host identifiers, and potential authentication credentials.
+
+Sensitive information identified during the review was replaced
+with `[REDACTED]` placeholders where appropriate.
+
+### Redaction Summary
+
+| Evidence File | Lines Containing Redactions |
+|---|---:|
+| pre-deployment-connectivity.txt | 9 |
+| pre-deployment-ports.txt | 1 |
+| pre-deployment-utilities.txt | 1 |
+| **Total** | **11** |
+
+The remaining four pre-deployment evidence files retained their
+original SHA-256 hashes.
+
+## Evidence Integrity Verification
+
+SHA-256 checksums were generated for the original evidence
+and separately for the sanitized publication copies.
+
+Both evidence sets were independently verified against their
+respective checksum manifests.
+
+Following transfer into the local Git repository, the publication
+evidence was verified again using:
+
+```bash
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+### Integrity Verification Results
+
+| Verification | Result |
+|---|---|
+| Original evidence checksum verification | 7 of 7 passed |
+| Publication evidence checksum verification | 7 of 7 passed |
+| Expected modified publication files | 3 |
+| Unchanged publication files | 4 |
+| Post-transfer checksum verification | 7 of 7 passed |
+| Verification exit code | 0 |
+
+The checksum manifest included in this directory applies only
+to the seven final pre-deployment publication evidence files.
+
+Original evidence and its corresponding checksum manifest
+remain outside the public repository.
+
+## Additional Security Practices
+
+- Separation of original and publication evidence.
+- Sensitive information review and controlled redaction.
+- SHA-256 cryptographic integrity verification.
+- Independent verification of original and sanitized evidence.
+- Post-transfer evidence integrity validation.
+- Restricted permissions on locally preserved evidence.
+- Controlled publication through Git version control.
+
+These practices support evidence integrity, reproducibility,
+information protection, and responsible technical documentation.

@@ -1,0 +1,78 @@
+=== PRE-DEPLOYMENT WAZUH CONNECTIVITY ===
+Tue Dec 15 02:59:44 AM UTC 2026
+
+=== HOSTNAME ===
+soc-server
+
+=== WAZUH DNS RESOLUTION ===
+2600:9000:2882:6a00:b:c04a:e8c0:93a1 packages.wazuh.com
+2600:9000:2882:d800:b:c04a:e8c0:93a1 packages.wazuh.com
+2600:9000:2882:ac00:b:c04a:e8c0:93a1 packages.wazuh.com
+2600:9000:2882:a200:b:c04a:e8c0:93a1 packages.wazuh.com
+2600:9000:2882:4a00:b:c04a:e8c0:93a1 packages.wazuh.com
+2600:9000:2882:8a00:b:c04a:e8c0:93a1 packages.wazuh.com
+2600:9000:2882:4600:b:c04a:e8c0:93a1 packages.wazuh.com
+2600:9000:2882:7400:b:c04a:e8c0:93a1 packages.wazuh.com
+
+=== WAZUH 4.14 INSTALLATION ASSISTANT ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  211k    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 200 
+content-type: text/x-sh
+content-length: 216661
+accept-ranges: bytes
+server: AmazonS3
+last-modified: Wed, 25 Nov 2026 12:45:43 GMT
+x-amz-version-id: 5Gs6kDGH6ajJDxNxdZZ5alajghjUKAEg
+x-amz-server-side-encryption: AES256
+date: Mon, 14 Dec 2026 09:23:29 GMT
+etag: "038238499f58c76c245d028fd6e73f48"
+x-cache: Hit from cloudfront
+via: [REDACTED]
+x-amz-cf-pop: [REDACTED]
+x-amz-cf-id: [REDACTED]
+age: 63376
+
+
+=== WAZUH APT REPOSITORY ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 17271    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 200 
+content-type: binary/octet-stream
+content-length: 17271
+accept-ranges: bytes
+server: AmazonS3
+last-modified: Wed, 25 Nov 2026 12:17:49 GMT
+x-amz-version-id: l.aO2jymOGmNHKYEckGqJIjpURZhL8ar
+x-amz-server-side-encryption: AES256
+date: Mon, 14 Dec 2026 08:38:34 GMT
+etag: "1c79b49c6795ae50f0c207b5d362d9db"
+x-cache: Hit from cloudfront
+via: [REDACTED]
+x-amz-cf-pop: [REDACTED]
+x-amz-cf-id: [REDACTED]
+age: 66072
+
+
+=== WAZUH GPG SIGNING KEY ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  3141    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 200 
+content-type: binary/octet-stream
+content-length: 3141
+accept-ranges: bytes
+date: Mon, 14 Dec 2026 09:25:00 GMT
+server: AmazonS3
+last-modified: Tue, 19 Aug 2025 15:46:44 GMT
+etag: "73414e5a5e3edec5104d4a7572a178cf"
+x-amz-version-id: V_1s2IZZ5tKffoi4atcxdqmtWpJ1iKph
+x-amz-server-side-encryption: AES256
+x-cache: Hit from cloudfront
+via: [REDACTED]
+x-amz-cf-pop: [REDACTED]
+x-amz-cf-id: [REDACTED]
+age: 63284
+
